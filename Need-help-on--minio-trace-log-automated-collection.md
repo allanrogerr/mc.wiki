@@ -1,7 +1,7 @@
 ## Issue
 https://subnet.min.io/issues/7208
 
-## Workaround
+## Workaround - Setup
 1. Assuming minio is already installed, start minio in background
 ```
 export GOROOT=/usr/local/go 
@@ -12,18 +12,68 @@ nohup $HOME/go/bin/minio server --address :9000 --console-address :9090 $HOME/da
 
 2. Set alias
 ```
-mc alias set minio-allan http://localhost:9000 minioadmin minioadmin
+mc alias set myminio http://localhost:9000 minioadmin minioadmin
 ```
 
-3. Install apache
+## Workaround - Logrotate
+1. Create trace file
+```
+sudo touch /var/log/minio.trace
+sudo chown ubuntu /var/log/minio.trace
+sudo chgrp ubuntu /var/log/minio.trace
+sudo chmod 644 /var/log/minio.trace
+```
+
+2. Setup logrotate
+```
+sudo touch /etc/logrotate.d/minio-client-trace
+sudo vi /etc/logrotate.d/minio-client-trace
+```
+
+Add text
+```
+compress
+/var/log/minio.trace {
+        daily
+        dateext
+        copytruncate
+}
+```
+
+3. Restart logrotate
+```
+sudo service logrotate restart
+sudo service logrotate.timer restart
+sudo systemctl status logrotate
+sudo systemctl status logrotate.timer
+```
+
+4. Start trace in background. Ensure sufficient permissions.
+```
+nohup mc admin trace -a myminio &> /var/log/minio.trace &
+```
+
+5. Test logrotate since it only runs once a day by default
+```
+sudo logrotate -f /etc/logrotate.d/minio-client-trace
+```
+
+6. Observe large initial log not truncated
+```
+ls -ltr /var/log/minio*
+```
+<img width="531" alt="image" src="https://user-images.githubusercontent.com/16472240/211941552-8eb25ddf-0521-4c54-a866-6f47a4132bb7.png">
+
+## Workaround - Apache rotatelogs
+1. Install apache
 ```
 sudo apt-get install apache2 apache2-utils
 ```
 
-4. Run mc trace
+2. Run mc trace
 ```
 nohup mc admin trace -a myminio | sudo /usr/bin/rotatelogs /var/log/minio.trace 1K &
 ```
 
-5. Observe logs being created every ~1K. No large logs are untruncatable
+3. Observe logs being created every ~1K. No large logs are untruncatable
 <img width="544" alt="image" src="https://user-images.githubusercontent.com/16472240/211939788-52d2c34c-0bae-4b0a-8b52-a212ac311e12.png">
