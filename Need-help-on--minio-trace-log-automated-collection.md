@@ -15,7 +15,7 @@ nohup $HOME/go/bin/minio server --address :9000 --console-address :9090 $HOME/da
 mc alias set myminio http://localhost:9000 minioadmin minioadmin
 ```
 
-## Workaround - Logrotate
+## Workaround - Logrotate - Fail
 1. Create trace file
 ```
 sudo touch /var/log/minio.trace
@@ -64,7 +64,7 @@ ls -ltr /var/log/minio*
 ```
 <img width="531" alt="image" src="https://user-images.githubusercontent.com/16472240/211941552-8eb25ddf-0521-4c54-a866-6f47a4132bb7.png">
 
-## Workaround - Apache rotatelogs
+## Workaround - Apache rotatelogs - Pass
 1. Install apache
 ```
 sudo apt-get install apache2 apache2-utils
