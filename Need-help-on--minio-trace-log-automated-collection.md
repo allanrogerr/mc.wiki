@@ -1,11 +1,11 @@
 ## Issue
 https://subnet.min.io/issues/7208
 The proposed workaround with logrotate is flawed as described by https://serverfault.com/questions/221337/logrotate-successful-original-file-goes-back-to-original-size:
-```
-When logrotate runs, it truncates the original file but "even though you truncate the file, the process writing to the file will continue writing at whichever offset it were at last. So what's happening is that logrotate truncates the file, size is zero, process writes to the file again, continuing at the offset it left off, and you now have a file with NULL-bytes up to the point where you truncated it plus the new entries written to the log."
 
-Therefore the log "go(es) back to the same size it originally was".
-```
+_When logrotate runs, it truncates the original file but "even though you truncate the file, the process writing to the file will continue writing at whichever offset it were at last. So what's happening is that logrotate truncates the file, size is zero, process writes to the file again, continuing at the offset it left off, and you now have a file with NULL-bytes up to the point where you truncated it plus the new entries written to the log."_
+
+_Therefore the log "go(es) back to the same size it originally was"._
+
 
 ## Workaround - Setup
 1. Assuming minio is already installed, start minio in background
