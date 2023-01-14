@@ -86,6 +86,21 @@ nohup mc admin trace -a myminio | sudo /usr/bin/rotatelogs /var/log/minio.trace 
 
 
 ## Solution - WIP
+# Clone and make 
+```
+git clone https://github.com/allanrogerr/mc/tree/add-rotate-trace
+cd mc
+make all
+```
+
+# Start a kind cluster and login to the console
+# Port forward to service to access mc, and to console to create logs
+```
+kubectl port-forward svc/storage-lite-hl -n tenant-lite 9000
+kubectl port-forward service/console -n minio-operator 9090
+```
+# Click around console to create admin trace logs
+
 1. Add 3 new flags to support trace log files
 ```
   --rotate-trace-logs-size value       maximum size of a rotated trace log file (see UNITS)                                  
