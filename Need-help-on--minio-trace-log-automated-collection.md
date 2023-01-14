@@ -85,23 +85,9 @@ nohup mc admin trace -a myminio | sudo /usr/bin/rotatelogs /var/log/minio.trace 
 <img width="544" alt="image" src="https://user-images.githubusercontent.com/16472240/211939788-52d2c34c-0bae-4b0a-8b52-a212ac311e12.png">
 
 
-## Solution - WIP
-# Clone and make 
-```
-git clone https://github.com/allanrogerr/mc/tree/add-rotate-trace
-cd mc
-make all
-```
-
-# Start a kind cluster and login to the console
-# Port forward to service to access mc, and to console to create logs
-```
-kubectl port-forward svc/storage-lite-hl -n tenant-lite 9000
-kubectl port-forward service/console -n minio-operator 9090
-```
-# Click around console to create admin trace logs
-
-1. Add 3 new flags to support trace log files
+# Solution - WIP
+## Summary
+Added 3 new flags to support trace log files
 ```
   --rotate-trace-logs-size value       maximum size of a rotated trace log file (see UNITS)                                  
   --rotate-trace-logs-frequency value  frequency, in terms of seconds, of trace log file rotations                           
@@ -109,7 +95,22 @@ kubectl port-forward service/console -n minio-operator 9090
 ```
 <img width="953" alt="image" src="https://user-images.githubusercontent.com/16472240/212441247-90116a3a-18bb-4b27-b9c6-c6bba698341c.png">
 
-2. Demo
+1. Clone and make 
+```
+git clone https://github.com/allanrogerr/mc/tree/add-rotate-trace
+cd mc
+make all
+```
+
+2. Start a kind cluster and login to the console
+## Port forward to service to access mc, and to console to create logs
+```
+kubectl port-forward svc/storage-lite-hl -n tenant-lite 9000
+kubectl port-forward service/console -n minio-operator 9090
+```
+3. Click around console to create admin trace logs
+
+4. Demo
 a. User must specify trace log type is trying to log the trace to a specific directory
 ```
 ➜  mc git:(add-rotate-trace) ✗ sudo ./mc admin trace --rotate-trace-logs-directory /tmp minios3 --insecure
@@ -132,7 +133,7 @@ d. This command creates and logs to a new log file every time it goes above 1kb 
 sudo ./mc admin trace --rotate-trace-logs-size 1kb --rotate-trace-logs-directory /tmp minios3 --insecure
 ```
 
-## Example logs screenshots
+# Example logs screenshots
 Logs redirected to /tmp
 ![image](https://user-images.githubusercontent.com/16472240/212441491-bf2374b3-9f55-425a-8cc4-344af815ad26.png)
 
