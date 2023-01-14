@@ -103,7 +103,7 @@ make all
 ```
 
 2. Start a kind cluster and login to the console
-## Port forward to service to access mc, and to console to create logs
+Port forward to service to access mc, and to console to create logs
 ```
 kubectl port-forward svc/storage-lite-hl -n tenant-lite 9000
 kubectl port-forward service/console -n minio-operator 9090
