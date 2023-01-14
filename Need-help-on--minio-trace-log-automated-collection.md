@@ -83,3 +83,44 @@ nohup mc admin trace -a myminio | sudo /usr/bin/rotatelogs /var/log/minio.trace 
 
 3. Observe logs being created every ~1K. No large logs are untruncatable
 <img width="544" alt="image" src="https://user-images.githubusercontent.com/16472240/211939788-52d2c34c-0bae-4b0a-8b52-a212ac311e12.png">
+
+
+## Solution - WIP
+1. Add 3 new flags to support trace log files
+```
+  --rotate-trace-logs-size value       maximum size of a rotated trace log file (see UNITS)                                  
+  --rotate-trace-logs-frequency value  frequency, in terms of seconds, of trace log file rotations                           
+  --rotate-trace-logs-directory value  directory into which trace log files are placed                                       
+```
+<img width="953" alt="image" src="https://user-images.githubusercontent.com/16472240/212441247-90116a3a-18bb-4b27-b9c6-c6bba698341c.png">
+
+2. Demo
+a. User must specify trace log type is trying to log the trace to a specific directory
+```
+➜  mc git:(add-rotate-trace) ✗ sudo ./mc admin trace --rotate-trace-logs-directory /tmp minios3 --insecure
+mc: <ERROR> You cannot specify flag --rotate-trace-logs-directory if neither --rotate-trace-logs-size nor --rotate-trace-logs-frequency flags are specified as well.
+```
+
+b. User cannot specify rotate based on size as and frequency at the same time
+```
+➜  mc git:(add-rotate-trace) ✗ sudo ./mc admin trace --rotate-trace-logs-size 1kb --rotate-trace-logs-frequency 5 minios3 --insecure
+mc: <ERROR> You cannot specify both --rotate-trace-logs-size and --rotate-trace-logs-frequency flags at the same time. 
+```
+
+c. This command creates and logs to a new file every 5 seconds, in the /tmp directory
+```
+sudo ./mc admin trace --rotate-trace-logs-frequency 5 --rotate-trace-logs-directory /tmp minios3 --insecure
+```
+
+d. This command creates and logs to a new log file every time it goes above 1kb in size, in the /tmp directory
+```
+sudo ./mc admin trace --rotate-trace-logs-size 1kb --rotate-trace-logs-directory /tmp minios3 --insecure
+```
+
+## Example logs screenshots
+Logs redirected to /tmp
+![image](https://user-images.githubusercontent.com/16472240/212441491-bf2374b3-9f55-425a-8cc4-344af815ad26.png)
+
+Log data
+![image](https://user-images.githubusercontent.com/16472240/212441508-34a4f84e-dbd7-47c9-a72b-e57dc71a62b2.png)
+
