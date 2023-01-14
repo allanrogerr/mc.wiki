@@ -102,6 +102,7 @@ cd mc
 make all
 ```
 
+
 2. Start a kind cluster and login to the console
 Port forward to service to access mc, and to console to create logs
 ```
@@ -110,7 +111,9 @@ kubectl port-forward service/console -n minio-operator 9090
 ```
 3. Click around console to create admin trace logs
 
+
 4. Demo
+
 a. User must specify trace log type is trying to log the trace to a specific directory
 ```
 ➜  mc git:(add-rotate-trace) ✗ sudo ./mc admin trace --rotate-trace-logs-directory /tmp minios3 --insecure
