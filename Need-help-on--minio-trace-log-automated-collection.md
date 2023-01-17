@@ -116,8 +116,8 @@ kubectl port-forward service/console -n minio-operator 9090
 
 a. User must specify trace log type is trying to log the trace to a specific directory
 ```
-➜  mc git:(add-rotate-trace) ✗ sudo ./mc admin trace --rotate-trace-logs-directory /tmp minios3 --insecure
-mc: <ERROR> You cannot specify flag --rotate-trace-logs-directory if neither --rotate-trace-logs-size nor --rotate-trace-logs-frequency flags are specified as well.
+➜  mc git:(add-rotate-trace) ✗ sudo ./mc admin trace --rotate-trace-logs-pattern "/tmp/" minios3 --insecure
+mc: <ERROR> You cannot specify flag --rotate-trace-logs-pattern if neither --rotate-trace-logs-size nor --rotate-trace-logs-frequency flags are specified as well. 
 ```
 
 b. User cannot specify rotate based on size as and frequency at the same time
