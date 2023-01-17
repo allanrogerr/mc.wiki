@@ -130,7 +130,7 @@ mc: <ERROR> You cannot specify both --rotate-trace-logs-size and --rotate-trace-
 c. This command creates and logs to a new file every 2kb, in the working directory, with default naming. gzip then compresses the file, and removes the original.
 ```
 sudo ./mc admin trace --rotate-trace-logs-size 2kb --rotate-trace-logs-compress gzip minios3 --insecure
-``
+```
 
 d. This command creates and logs to a new file every 2kb, in the "/tmp/" directory, with default naming. gzip then compresses the file, and removes the original.
 ```
