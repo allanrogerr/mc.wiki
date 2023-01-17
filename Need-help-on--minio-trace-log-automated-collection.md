@@ -133,7 +133,7 @@ sudo ./mc admin trace --rotate-trace-logs-size 2kb --rotate-trace-logs-compress 
 ``
 
 d. This command creates and logs to a new file every 2kb, in the "/tmp/" directory, with default naming. gzip then compresses the file, and removes the original.
-``
+```
 sudo ./mc admin trace --rotate-trace-logs-size 2kb --rotate-trace-logs-compress gzip --rotate-trace-logs-pattern "/tmp/" minios3 --insecure
 ```
 
