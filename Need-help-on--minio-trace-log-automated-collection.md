@@ -126,20 +126,63 @@ b. User cannot specify rotate based on size as and frequency at the same time
 mc: <ERROR> You cannot specify both --rotate-trace-logs-size and --rotate-trace-logs-frequency flags at the same time. 
 ```
 
-c. This command creates and logs to a new file every 5 seconds, in the /tmp directory
+# Examples
+c. This command creates and logs to a new file every 2kb, in the working directory, with default naming. gzip then compresses the file, and removes the original.
 ```
-sudo ./mc admin trace --rotate-trace-logs-frequency 5 --rotate-trace-logs-directory /tmp minios3 --insecure
+sudo ./mc admin trace --rotate-trace-logs-size 2kb --rotate-trace-logs-compress gzip minios3 --insecure
+``
+
+d. This command creates and logs to a new file every 2kb, in the "/tmp/" directory, with default naming. gzip then compresses the file, and removes the original.
+``
+sudo ./mc admin trace --rotate-trace-logs-size 2kb --rotate-trace-logs-compress gzip --rotate-trace-logs-pattern "/tmp/" minios3 --insecure
 ```
 
-d. This command creates and logs to a new log file every time it goes above 1kb in size, in the /tmp directory
+e. This command creates and logs to a new file every 5kb, in the working directory, with default naming. zstd then compresses the file, and removes the original.
 ```
-sudo ./mc admin trace --rotate-trace-logs-size 1kb --rotate-trace-logs-directory /tmp minios3 --insecure
+sudo ./mc admin trace --rotate-trace-logs-size 5kb --rotate-trace-logs-compress zstd minios3 --insecure
 ```
 
-# Example logs screenshots
-Logs redirected to /tmp
-![image](https://user-images.githubusercontent.com/16472240/212441491-bf2374b3-9f55-425a-8cc4-344af815ad26.png)
+f. This command creates and logs to a new file every 5kb, in the "/tmp/" directory, with default naming. zstd then compresses the file, and removes the original.
+```
+sudo ./mc admin trace --rotate-trace-logs-size 5kb --rotate-trace-logs-compress zstd --rotate-trace-logs-pattern "/tmp/" minios3 --insecure
+```
 
-Log data
-![image](https://user-images.githubusercontent.com/16472240/212441508-34a4f84e-dbd7-47c9-a72b-e57dc71a62b2.png)
+g. This command creates and logs to a new file every 10kb, in time striped directories directory, with time striped naming.
+```
+sudo ./mc admin trace --rotate-trace-logs-size 10kb --rotate-trace-logs-pattern "/tmp/minio/[2006-01-02]/minio-log-[15-04-05].log" minios3 --insecure
+```
 
+h. This command creates and logs to a new file every 10kb, in time striped directories directory, with time striped naming. gzip then compresses the file, and removes the original.
+```
+sudo ./mc admin trace --rotate-trace-logs-size 10kb --rotate-trace-logs-compress gzip --rotate-trace-logs-pattern "/tmp/minio/[2006-01-02]/minio-log-[15-04-05].log" minios3 --insecure
+```
+
+i. This command creates and logs to a new file every 10kb, in time striped directories, with time striped naming. zstd then compresses the file, and removes the original.
+```
+sudo ./mc admin trace --rotate-trace-logs-size 10kb --rotate-trace-logs-compress zstd --rotate-trace-logs-pattern "/tmp/minio/[2006-01-02]/minio-log-[15-04-05].log" minios3 --insecure
+```
+
+j. This command creates and logs to a new file every 1s, in the "/tmp/ directory, with time striped naming. gzip then compresses the file, and removes the original.
+```
+sudo ./mc admin trace --rotate-trace-logs-frequency 1 --rotate-trace-logs-compress gzip --rotate-trace-logs-pattern "/tmp/" minios3 --insecure
+```
+
+k. This command creates and logs to a new file every 5s, in the "/tmp/ directory, with time striped naming. zstd then compresses the file, and removes the original.
+```
+sudo ./mc admin trace --rotate-trace-logs-frequency 5 --rotate-trace-logs-compress zstd --rotate-trace-logs-pattern "/tmp/" minios3 --insecure
+```
+
+l. This command creates and logs to a new file every 10s, in time striped directories, with time striped naming.
+```
+sudo ./mc admin trace --rotate-trace-logs-frequency 10 --rotate-trace-logs-pattern "/tmp/minio/[2006-01-02]/minio-log-[15-04-05].log"  minios3 --insecure
+```
+
+m. This command creates and logs to a new file every 30s, in time striped directories, with time striped naming.
+```
+sudo ./mc admin trace --rotate-trace-logs-frequency 30 --rotate-trace-logs-compress gzip --rotate-trace-logs-pattern "/tmp/minio/[2006-01-02]/minio-log-[15-04-05].log" minios3 --insecure
+```
+
+n. This command creates and logs to a new file every 60s, in time striped directories, with time striped naming. zstd then compresses the file, and removes the original.
+```
+sudo ./mc admin trace --rotate-trace-logs-frequency 60 --rotate-trace-logs-compress zstd --rotate-trace-logs-pattern "/tmp/minio/[2006-01-02]/minio-log-[15-04-05].log" minios3 --insecure
+```
