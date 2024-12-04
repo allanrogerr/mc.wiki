@@ -1,5 +1,4 @@
 ## Issue
-https://subnet.min.io/issues/7208
 The proposed workaround with logrotate is flawed as described by https://serverfault.com/questions/221337/logrotate-successful-original-file-goes-back-to-original-size:
 
 ## PR
